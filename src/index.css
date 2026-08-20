@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-studio: #F6F6F4;
+    --bg-white-infinite: #FFFFFF;
+    --text-primary: #0D0D0D;
+    --text-muted: #666660;
+    --border-editorial: rgba(13, 13, 13, 0.12);
+  }
+
+  body {
+    background-color: var(--bg-studio);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-syne {
+  font-family: 'Syne', sans-serif;
+}
+
+.font-serif-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-mono-studio {
+  font-family: 'Space Grotesk', monospace;
+}
+
+/* Infinity White Backdrop radial blur */
+.bg-infinite-studio {
+  background: radial-gradient(circle at 50% 30%, #FFFFFF 0%, #F6F6F4 70%, #ECECE8 100%);
+}
+
+/* Subtle studio grid pattern */
+.bg-studio-grid {
+  background-size: 60px 60px;
+  background-image: 
+    linear-gradient(to right, rgba(13, 13, 13, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 13, 13, 0.03) 1px, transparent 1px);
+}
+
+/* Spinning circular badge text */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 20s linear infinite;
+}
+
+/* Editorial subtle borders */
+.border-editorial {
+  border: 1px solid rgba(13, 13, 13, 0.12);
+}
+
+/* Editorial Hover lift */
+.editorial-hover-card {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-hover-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08);
+}
+
+/* Hide scrollbar for horizontal containers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

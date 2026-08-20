@@ -1,0 +1,127 @@
+/* Custom avatar creator modal + the "add your face" tile in the switcher. */
+
+.cac-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.cac-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(880px, 100%);
+  height: min(720px, 100%);
+  overflow: hidden;
+  background: var(--gray-100, #fff);
+  border: 2px solid var(--gray-1000, #111);
+  border-radius: 18px;
+}
+
+.cac-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--gray-1000, #111);
+}
+
+.cac-heading {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gray-1000, #111);
+}
+
+.cac-close {
+  width: 34px;
+  height: 34px;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--gray-1000, #111);
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  cursor: var(--cursor-pointer), pointer;
+}
+
+/* The creator fills the modal and manages its own scrolling. The SDK injects
+   its iframe here, so this element must establish the sizing context. */
+.cac-frame-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.cac-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Status text sits over the frame area while the SDK loads or saves. */
+.cac-overlay-msg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 24px;
+  font-size: 14px;
+  color: var(--gray-800, #444);
+  text-align: center;
+  background: var(--gray-100, #fff);
+}
+
+.cac-error {
+  color: #d33;
+}
+
+/* ── Switcher tiles ─────────────────────────────────────────────────────── */
+
+/* Custom avatars get their RPM portrait render as the thumbnail. Sized to
+   match the stock .avatar-switcher button rules in components.css.
+   position:relative anchors the remove badge without wrapping the button in a
+   container, which would break the nth-child rotation rules. */
+.avatar-switcher button.avatar-custom {
+  position: relative;
+  background-size: cover;
+  background-position: center top;
+}
+
+/* The "+" tile that opens the creator. */
+.avatar-switcher button.avatar-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--gray-1000, #111);
+  background-color: var(--gray-200, #f0f0f0);
+  background-image: none;
+}
+
+/* Small delete affordance shown on a custom tile. */
+.avatar-tile-remove {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--gray-100, #fff);
+  background: var(--gray-1000, #111);
+  border: none;
+  border-radius: 50%;
+  cursor: var(--cursor-pointer), pointer;
+}

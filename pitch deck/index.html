@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Founder Builders — Keynote Presentation 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #F6F4EE;
+      --bg-white: #FFFFFF;
+      --color-lime: #CCFF00;
+      --color-dark: #121212;
+      --color-gray: #666666;
+      --color-border: #D8D4C9;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Outfit', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #121212;
+      color: var(--color-dark);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .deck-wrapper {
+      width: 1000px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Deck Header Navigation */
+    .deck-topbar {
+      width: 1000px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .brand-tag {
+      background-color: var(--color-lime);
+      color: var(--color-dark);
+      border: 1px solid var(--color-dark);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 5px 12px;
+      display: inline-block;
+      border-radius: 2px;
+    }
+
+    .slide-counter {
+      font-family: monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--color-lime);
+    }
+
+    .nav-btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      background: white;
+      border: 1.5px solid var(--color-dark);
+      padding: 8px 18px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background-color: var(--color-lime);
+    }
+
+    .nav-btn.primary {
+      background-color: var(--color-lime);
+      color: var(--color-dark);
+      border-color: var(--color-lime);
+    }
+
+    .nav-btn.primary:hover {
+      background-color: white;
+      color: var(--color-dark);
+    }
+
+    /* Fixed 16:9 Keynote Canvas (1000px x 5625px) */
+    .slide-stage {
+      width: 1000px;
+      height: 562.5px;
+      background-color: var(--bg-cream) !important;
+      border: 2px solid #000;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.6);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 30px 40px;
+      overflow: hidden;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--color-border);
+      padding-bottom: 10px;
+      height: 36px;
+    }
+
+    .slide-subtitle {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--color-dark);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 12px 0;
+      overflow: hidden;
+    }
+
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1.5px solid var(--color-border);
+      padding-top: 10px;
+      height: 26px;
+      font-size: 10px;
+      font-family: monospace;
+      color: var(--color-gray);
+      font-weight: 700;
+    }
+
+    /* Keynote Layout Styles */
+    .title-display {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--color-dark);
+      margin-bottom: 12px;
+      white-space: pre-line;
+    }
+
+    .text-body {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--color-dark);
+      white-space: pre-line;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+      height: 100%;
+      width: 100%;
+    }
+
+    .media-frame {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border: 2px solid var(--color-dark);
+      box-shadow: 4px 4px 0px var(--color-dark);
+      border-radius: 4px;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      background-color: var(--color-lime);
+      color: var(--color-dark);
+      border: 1.5px solid var(--color-dark);
+      padding: 5px 14px;
+      border-radius: 40px;
+      font-weight: 800;
+      font-size: 10px;
+      text-transform: uppercase;
+      margin-top: 12px;
+    }
+
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .card-box {
+      background: white;
+      border: 1.5px solid var(--color-border);
+      padding: 16px;
+      border-radius: 4px;
+    }
+
+    .card-stat {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--color-dark);
+      margin-bottom: 4px;
+    }
+
+    .card-label {
+      font-size: 11px;
+      line-height: 1.4;
+      color: var(--color-dark);
+      white-space: pre-line;
+    }
+
+    .callout-dark {
+      background-color: var(--color-dark);
+      color: white;
+      padding: 24px;
+      border: 2px solid var(--color-dark);
+      text-align: center;
+      border-radius: 4px;
+    }
+
+    .callout-val {
+      font-family: var(--font-display);
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--color-lime);
+    }
+
+    .callout-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+      color: white;
+    }
+
+    /* Thumbnail Strip */
+    .thumb-strip {
+      width: 1000px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-top: 16px;
+      padding-bottom: 8px;
+    }
+
+    .thumb-btn {
+      background: #2A2A2A;
+      color: #CCC;
+      border: 1px solid #444;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      border-radius: 3px;
+    }
+
+    .thumb-btn.active {
+      background-color: var(--color-lime);
+      color: var(--color-dark);
+      border-color: var(--color-lime);
+    }
+
+    /* CTA Slide Layout */
+    .cta-stage {
+      background-color: var(--color-dark);
+      color: white;
+      height: 100%;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="deck-wrapper">
+    <div class="deck-topbar">
+      <div>
+        <span class="brand-tag">FOUNDER BUILDERS KEYNOTE</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <span class="slide-counter" id="slideNumDisplay">SLIDE 01 / 17</span>
+        <div class="nav-btns">
+          <button class="nav-btn" onclick="prevSlide()">← Prev</button>
+          <button class="nav-btn primary" onclick="nextSlide()">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-stage" id="slideStage">
+      <!-- Rendered dynamically via JavaScript -->
+    </div>
+
+    <div class="thumb-strip" id="thumbStrip">
+      <!-- Rendered dynamically -->
+    </div>
+  </div>
+
+  <script>
+    const slidesData = [
+      {
+        tag: 'FOUNDER BUILDERS',
+        sub: 'CAPABILITIES DECK — 2026',
+        type: 'hero',
+        title: 'Personal & Expert\nbrands, built organically.',
+        desc: 'We turn founders, doctors, lawyers, consultants, and expert professionals into the recognized authorities their industry wants to follow — through a systematic content engine and an AI persona that ships without you living on camera.',
+        badge: 'Founders  ·  Doctors  ·  Lawyers  ·  Consultants  ·  Expert Professionals',
+        image: 'assets/Personal brand photography that captures personality_ Female founder shoot in London by By Shoug.jpeg'
+      },
+      {
+        tag: 'FOUNDER BUILDERS',
+        sub: 'CONTENTS',
+        type: 'contents',
+        title: 'CONTENTS',
+        items: [
+          { num: '01', title: 'The shift' },
+          { num: '02', title: 'The opportunity' },
+          { num: '03', title: 'Why a face beats a logo' },
+          { num: '04', title: 'Proof it works across niches' },
+          { num: '05', title: 'The content engine' },
+          { num: '06', title: 'Your AI persona' },
+          { num: '07', title: 'What we handle' },
+          { num: '08', title: 'How we start' }
+        ]
+      },
+      {
+        tag: '01 / 08',
+        sub: 'THE SHIFT',
+        type: 'standard',
+        title: "People don't follow\ncompanies. They\nfollow experts.",
+        desc: "Audiences moved to feeds built around individuals. Most of the time spent on social today is one trusted professional talking to a camera, sharing real expertise. Clients, patients, and buyers decide who to trust long before they ever fill out a form — and the names winning that attention are experts with a clear point of view.",
+        statVal: '58%',
+        statText: 'of all time on social media is now spent on short-form video — the format built for a single, human voice. (Source: DataReportal, Digital 2026)',
+        image: 'assets/(1) Home _ X.jpeg'
+      },
+      {
+        tag: '02 / 08',
+        sub: 'THE OPPORTUNITY',
+        type: 'stats',
+        title: 'A $2-trillion shift most experts are sitting out.',
+        desc: 'The audience, the platforms and the buying power are already here. Founders, doctors, lawyers and consultants simply aren\'t in the room yet.',
+        stats: [
+          { value: '$254B → $2T', label: 'Creator & expert economy, 2025 → 2035 (23.4% CAGR)\nSource: Precedence Research' },
+          { value: '4 of 5', label: 'LinkedIn members drive business & hiring decisions — 2× buying power of average audience\nSource: LinkedIn / Sprout Social' },
+          { value: '+36%', label: 'Year-over-year growth in professional video watch time\nSource: Sprout Social, 2026' },
+          { value: '49%', label: 'of marketers say short-form video is their #1 ROI format for authority building\nSource: HubSpot, 2026' }
+        ]
+      },
+      {
+        tag: '03 / 08',
+        sub: 'TRUST',
+        type: 'standard',
+        title: 'Trust compounds on a face, not a logo.',
+        desc: 'Personal profile vs. company page (Founders, Doctors & Pros):\n2.75× more impressions | 5× more engagement (Source: Refine Labs)\n\nWhat decision-makers say about thought leadership:\n• 73% trust expert thought leadership over corporate marketing\n• 75% researched a service or practice not previously considering\n• 60% willing to pay a premium for recognized expert authority (Edelman–LinkedIn)',
+        image: 'assets/death to stock, business, office.jpeg'
+      },
+      {
+        tag: '04 / 08',
+        sub: 'PROOF ACROSS NICHES',
+        type: 'proof',
+        title: 'This already works — for founders, doctors & lawyers.',
+        proof: [
+          { type: 'DOCTOR', name: 'Doctor Mike', desc: 'A working family physician who started posting to correct bad health advice online. Today: 14.6M YouTube subscribers and 5B+ views. Same credentials you have — plus a system for showing up.', img: 'assets/indian_doctor.jpg' },
+          { type: 'LAWYER', name: 'LegalEagle', desc: 'A practicing lawyer (Devin Stone) explaining the law in plain English. Drew ~4M followers and turned a law practice into a name people know. Not a celebrity. A professional who showed up consistently.', img: 'assets/indian_lawyer.jpg' }
+        ]
+      },
+      {
+        tag: 'OUR BELIEF',
+        sub: 'OUR BELIEF',
+        type: 'belief',
+        title: 'We build audiences you own — not attention you rent.',
+        beliefs: [
+          { num: '01', title: 'Own the audience', desc: 'Ads stop the second you stop paying. A personal brand and its community keep working — an asset on your balance sheet, not a line on an invoice.' },
+          { num: '02', title: 'Community over reach', desc: 'We optimise for trust and real relationships, not vanity metrics. A small, engaged audience of the right clients or investors beats a big, indifferent one.' },
+          { num: '03', title: 'Compounds over time', desc: 'Every post adds to the last. Six months in, the back catalogue is still earning attention, inbound referrals and credibility while you sleep.' }
+        ]
+      },
+      {
+        tag: 'THE BLOCKER',
+        sub: 'WHY MOST EXPERTS NEVER START',
+        type: 'blocker',
+        title: "The problem isn't desire. It's bandwidth.",
+        desc: "Every founder, doctor, lawyer and consultant already knows they should be visible online. But doing it properly takes 10–15 hours a week — ideas, scripts, filming, editing, posting, replying. You didn't build your career to become a full-time creator. So it starts, stalls, and quietly stops. That gap between knowing and doing is exactly what we remove.",
+        callVal: '10–15',
+        callTitle: 'HOURS A WEEK',
+        callDesc: 'to run content the way it actually works — the reason most personal brands never get off the ground.'
+      },
+      {
+        tag: '05 / 08',
+        sub: 'THE SYSTEM',
+        type: 'system',
+        title: 'One system. Every step of content, handled.',
+        steps: [
+          '01 Strategy & positioning',
+          '02 Research & ideation',
+          '03 Scripting & hooks',
+          '04 Capture (Session / AI)',
+          '05 Editing (Long & Short)',
+          '06 Design & graphics',
+          '07 Distribution',
+          '08 Community & DMs',
+          '09 Analytics & iteration'
+        ]
+      },
+      {
+        tag: '06 / 08',
+        sub: 'AI INFRASTRUCTURE',
+        type: 'standard',
+        title: 'Your persona.\nNot your presence.',
+        desc: 'We capture your voice, face and point of view once. From there your AI persona joins the production line — turning your ideas into finished videos without you back on camera every week. You stay the author; the system does the labour. You approve, it ships.\n\nAlready happening in the open:\n• Klarna CEO delivered quarterly earnings through AI avatar (2025)\n• Zoom CEO sends AI avatar to select meetings\n• Reid Hoffman created "Reid AI" digital twin to interview himself',
+        image: 'assets/indian_ai_avatar.jpg'
+      },
+      {
+        tag: 'THE WORKFLOW',
+        sub: 'HOW IT FITS TOGETHER',
+        type: 'workflow',
+        title: '30 minutes from you. A full content operation in return.',
+        workflow: [
+          { num: '01', title: 'YOU', desc: "A 30-minute voice note or idea dump. That's the whole ask on your time." },
+          { num: '02', title: 'FB + AI PERSONA', desc: 'We script, produce and edit — your persona on camera, our team on the system.' },
+          { num: '03', title: 'DISTRIBUTION', desc: 'Published across LinkedIn, Instagram, YouTube and more, on a set cadence.' },
+          { num: '04', title: 'COMMUNITY', desc: 'Engagement handled, conversations nurtured, warm leads routed back to you.' }
+        ]
+      },
+      {
+        tag: '07 / 08',
+        sub: 'WHAT WE HANDLE',
+        type: 'deliverables',
+        title: 'What you get, every month.',
+        items: [
+          'Content strategy (Positioning, monthly plan, angles)',
+          '[ X ] short-form videos (Persona / avatar led, edited)',
+          '[ X ] authority pieces (Long-form video / thought leadership)',
+          'Branded graphics (Thumbnails, carousels, captions)',
+          'Multi-platform distribution (Scheduling & publishing)',
+          'Community management (Engagement, DMs & lead routing)',
+          'Monthly analytics (Plain numbers, performance review)',
+          'One accountable team (One process, one point of contact)'
+        ]
+      },
+      {
+        tag: "WHO IT'S FOR",
+        sub: 'BUILT FOR EXPERTS',
+        type: 'targets',
+        title: 'For leaders & experts whose credibility is the product.',
+        targets: [
+          { title: 'FOUNDERS & CEOS', text: 'Turn your expertise into inbound deals, hiring gravity, and investor trust. People back leaders they feel they already know.' },
+          { title: 'DOCTORS & MEDICAL EXPERTS', text: 'Educate patients at scale, correct bad medical noise, and become the trusted authority in your specialty.' },
+          { title: 'LAWYERS, PARTNERS & CONSULTANTS', text: 'Be the recognized industry authority, not the hidden option. High-ticket practices compound on personal credibility.' }
+        ]
+      },
+      {
+        tag: 'TIMING',
+        sub: 'THE COST OF WAITING',
+        type: 'blocker',
+        title: 'Every quarter you wait, someone else compounds.',
+        desc: 'Attention and trust are winner-takes-most. The accounts that start now own the top of the feed for your niche — and every month of back catalogue makes them harder to catch. Meanwhile the hard part just got cheap: AI persona tools crossed into the mainstream in 2025. The window is open. It narrows as your peers step into it.',
+        callVal: 'First-mover',
+        callTitle: 'ADVANTAGE',
+        callDesc: 'The audience you build this year is the moat you keep next year. Starting is the whole game.'
+      },
+      {
+        tag: '08 / 08',
+        sub: 'HOW WE START',
+        type: 'timeline',
+        title: 'Live in weeks, not months.',
+        timeline: [
+          { period: 'WEEK 1–2', title: 'Deep-dive & capture', desc: 'Positioning, niche and angles locked. We record your voice, face and persona.' },
+          { period: 'WEEK 3–4', title: 'Engine setup', desc: 'Channels prepared, first content batch produced, everything on-brand.' },
+          { period: 'MONTH 2', title: 'Full cadence live', desc: 'Content shipping on schedule; the community engine starts running.' },
+          { period: 'MONTH 3+', title: 'Optimise & compound', desc: 'We double down on what works and scale the back catalogue.' }
+        ]
+      },
+      {
+        tag: 'WHY US',
+        sub: 'WHY FOUNDER BUILDERS',
+        type: 'whyus',
+        title: 'Why Founder Builders.',
+        reasons: [
+          { num: '01', title: 'Organic-first', desc: 'We build owned audiences and real communities — not rented ad reach that dies when the budget does.' },
+          { num: '02', title: 'AI-infrastructure native', desc: "Your persona does the heavy lifting, so visibility doesn't cost you your calendar." },
+          { num: '03', title: 'Full-stack system', desc: 'Every step of content — strategy to community — run by one team, one process.' },
+          { num: '04', title: 'Done-with-you', desc: 'You stay the author and the face. We run the operation behind you.' }
+        ]
+      },
+      {
+        tag: 'FOUNDER BUILDERS',
+        sub: 'GET STARTED',
+        type: 'cta',
+        title: "Let's build the brand\npeople follow.",
+        desc: "Book a working session — we'll map your persona, your positioning and your first 30 days of content, live."
+      }
+    ];
+
+    let currentIdx = 0;
+
+    function renderSlide(idx) {
+      currentIdx = idx;
+      const s = slidesData[idx];
+
+      document.getElementById('slideNumDisplay').innerText = `SLIDE ${String(idx + 1).padStart(2, '0')} / ${slidesData.length}`;
+
+      const stage = document.getElementById('slideStage');
+
+      if (s.type === 'cta') {
+        stage.innerHTML = `
+          <div class="cta-stage">
+            <div>
+              <span style="color: var(--color-lime); font-family: monospace; font-size: 12px; font-weight: 700;">FOUNDER BUILDERS</span>
+              <h1 class="title-display" style="color: white; margin-top: 14px; font-size: 42px;">${s.title}</h1>
+              <p class="text-body" style="color: white; max-width: 600px; margin-top: 14px;">${s.desc}</p>
+            </div>
+            <div style="display: flex; gap: 16px; margin-top: 20px;">
+              <div class="badge-pill" style="background-color: var(--color-lime); color: var(--color-dark);">hello@founderbuilders.com</div>
+              <div class="badge-pill" style="background-color: white; color: var(--color-dark);">founderbuilders.com/calendar</div>
+            </div>
+          </div>
+        `;
+      } else {
+        let contentHtml = '';
+
+        if (s.type === 'contents') {
+          contentHtml = `
+            <h2 class="title-display" style="margin-bottom: 16px;">${s.title}</h2>
+            <div class="grid-2x2">
+              ${s.items.map(item => `
+                <div style="display: flex; align-items: center; background: white; border: 1.5px solid var(--color-border); border-radius: 4px;">
+                  <div style="width: 44px; height: 44px; background: var(--color-lime); border-right: 1.5px solid var(--color-border); display: flex; align-items: center; justify-content: center; font-weight: 800; font-family: monospace; font-size: 14px;">${item.num}</div>
+                  <span style="font-weight: 700; font-family: var(--font-display); padding: 0 16px; font-size: 13px;">${item.title}</span>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else if (s.type === 'stats') {
+          contentHtml = `
+            <h2 class="title-display" style="font-size: 26px; margin-bottom: 4px;">${s.title}</h2>
+            <p class="text-body" style="color: var(--color-gray); margin-bottom: 14px; font-size: 12px;">${s.desc}</p>
+            <div class="grid-2x2">
+              ${s.stats.map(st => `
+                <div class="card-box">
+                  <div class="card-stat">${st.value}</div>
+                  <div class="card-label">${st.label}</div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else if (s.type === 'proof') {
+          contentHtml = `
+            <h2 class="title-display" style="font-size: 26px; margin-bottom: 14px;">${s.title}</h2>
+            <div class="grid-2x2">
+              ${s.proof.map(p => `
+                <div class="card-box" style="padding: 14px;">
+                  <img src="${p.img}" style="width: 100%; height: 130px; object-fit: cover; border: 1.5px solid var(--color-dark); margin-bottom: 8px; border-radius: 3px;">
+                  <div style="font-size: 10px; font-weight: 800; color: var(--color-dark); text-transform: uppercase; margin-bottom: 3px;">${p.type} · ${p.name}</div>
+                  <p style="font-size: 11px; line-height: 1.4; color: var(--color-dark);">${p.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else if (s.type === 'targets') {
+          contentHtml = `
+            <h2 class="title-display" style="font-size: 26px; margin-bottom: 14px;">${s.title}</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
+              ${s.targets.map(t => `
+                <div class="card-box">
+                  <div style="background: var(--color-dark); color: var(--color-lime); font-size: 9px; font-weight: 800; padding: 4px 8px; display: inline-block; margin-bottom: 8px; text-transform: uppercase; border-radius: 2px;">${t.title}</div>
+                  <p style="font-size: 11px; line-height: 1.45; color: var(--color-dark);">${t.text}</p>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else if (s.type === 'whyus') {
+          contentHtml = `
+            <h2 class="title-display" style="font-size: 26px; margin-bottom: 14px;">${s.title}</h2>
+            <div class="grid-2x2">
+              ${s.reasons.map(r => `
+                <div class="card-box">
+                  <span style="font-size: 16px; font-weight: 900; color: var(--color-dark); font-family: monospace; display: block; margin-bottom: 2px;">${r.num}</span>
+                  <h3 style="font-size: 13px; font-weight: 800; font-family: var(--font-display); margin-bottom: 4px;">${r.title}</h3>
+                  <p style="font-size: 11px; line-height: 1.45; color: var(--color-gray);">${r.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else if (s.type === 'belief') {
+          contentHtml = `
+            <h2 class="title-display" style="font-size: 26px; margin-bottom: 14px;">${s.title}</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
+              ${s.beliefs.map(b => `
+                <div class="card-box">
+                  <div style="width: 28px; height: 28px; background: var(--color-lime); border: 1.5px solid var(--color-dark); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; margin-bottom: 8px; border-radius: 2px;">${b.num}</div>
+                  <h3 style="font-size: 13px; font-weight: 800; font-family: var(--font-display); margin-bottom: 4px;">${b.title}</h3>
+                  <p style="font-size: 11px; line-height: 1.45; color: var(--color-gray);">${b.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else if (s.type === 'blocker') {
+          contentHtml = `
+            <div class="two-col">
+              <div>
+                <h2 class="title-display" style="font-size: 28px;">${s.title}</h2>
+                <p class="text-body" style="font-size: 12px; margin-top: 10px;">${s.desc}</p>
+              </div>
+              <div class="callout-dark">
+                <div class="callout-val">${s.callVal}</div>
+                <div class="callout-title">${s.callTitle}</div>
+                <p style="font-size: 11px; line-height: 1.4;">${s.callDesc}</p>
+              </div>
+            </div>
+          `;
+        } else if (s.type === 'system') {
+          contentHtml = `
+            <h2 class="title-display" style="font-size: 26px; margin-bottom: 14px;">${s.title}</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+              ${s.steps.map(st => `
+                <div class="card-box" style="padding: 12px; font-weight: 700; font-size: 11px; color: var(--color-dark);">${st}</div>
+              `).join('')}
+            </div>
+          `;
+        } else if (s.type === 'workflow') {
+          contentHtml = `
+            <h2 class="title-display" style="font-size: 24px; margin-bottom: 14px;">${s.title}</h2>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+              ${s.workflow.map(w => `
+                <div class="card-box" style="padding: 12px;">
+                  <div style="width: 24px; height: 24px; background: var(--color-lime); border: 1px solid var(--color-dark); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; margin-bottom: 6px;">${w.num}</div>
+                  <div style="font-weight: 800; font-size: 11px; color: var(--color-dark); margin-bottom: 4px;">${w.title}</div>
+                  <p style="font-size: 10px; line-height: 1.4; color: var(--color-dark);">${w.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else if (s.type === 'deliverables') {
+          contentHtml = `
+            <h2 class="title-display" style="font-size: 26px; margin-bottom: 14px;">${s.title}</h2>
+            <div class="grid-2x2">
+              ${s.items.map(item => `
+                <div class="card-box" style="padding: 12px; font-weight: 700; font-size: 11px; color: var(--color-dark); display: flex; align-items: center;">
+                  <span style="width: 7px; height: 7px; background: var(--color-lime); border: 1px solid var(--color-dark); border-radius: 50%; margin-right: 8px; flex-shrink: 0;"></span>
+                  ${item}
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else if (s.type === 'timeline') {
+          contentHtml = `
+            <h2 class="title-display" style="font-size: 26px; margin-bottom: 14px;">${s.title}</h2>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+              ${s.timeline.map(tm => `
+                <div class="card-box" style="padding: 12px;">
+                  <div style="background: var(--color-lime); border: 1px solid var(--color-dark); font-size: 9px; font-weight: 800; color: var(--color-dark); padding: 2px 6px; display: inline-block; margin-bottom: 6px; border-radius: 2px;">${tm.period}</div>
+                  <h3 style="font-weight: 800; font-size: 11px; color: var(--color-dark); margin-bottom: 4px;">${tm.title}</h3>
+                  <p style="font-size: 10px; line-height: 1.4; color: var(--color-dark);">${tm.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else {
+          contentHtml = `
+            <div class="two-col">
+              <div>
+                <h1 class="title-display">${s.title}</h1>
+                <p class="text-body">${s.desc}</p>
+                ${s.badge ? `<div class="badge-pill">${s.badge}</div>` : ''}
+              </div>
+              ${s.image ? `<div><img src="${s.image}" class="media-frame"></div>` : ''}
+            </div>
+          `;
+        }
+
+        stage.innerHTML = `
+          <div class="slide-header">
+            <span class="brand-tag">${s.tag}</span>
+            <span class="slide-subtitle">${s.sub}</span>
+          </div>
+          <div class="slide-body">
+            ${contentHtml}
+          </div>
+          <div class="slide-footer">
+            <span>FOUNDER BUILDERS · PERSONAL & EXPERT BRANDS FOR FOUNDERS, DOCTORS, LAWYERS & EXPERTS</span>
+            <span>2026</span>
+          </div>
+        `;
+      }
+
+      renderThumbs();
+    }
+
+    function renderThumbs() {
+      const strip = document.getElementById('thumbStrip');
+      strip.innerHTML = slidesData.map((s, i) => `
+        <button class="thumb-btn ${i === currentIdx ? 'active' : ''}" onclick="renderSlide(${i})">
+          Slide ${String(i + 1).padStart(2, '0')}
+        </button>
+      `).join('');
+    }
+
+    function nextSlide() {
+      if (currentIdx < slidesData.length - 1) renderSlide(currentIdx + 1);
+      else renderSlide(0);
+    }
+
+    function prevSlide() {
+      if (currentIdx > 0) renderSlide(currentIdx - 1);
+      else renderSlide(slidesData.length - 1);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+      else if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    renderSlide(0);
+  </script>
+</body>
+</html>
